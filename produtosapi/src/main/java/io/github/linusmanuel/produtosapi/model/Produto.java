@@ -17,7 +17,7 @@ public class Produto {
     @Column(name = "nome")
     private String nome;
 
-    @Column(name = "descricaco")
+    @Column(name = "descricao")
     private String descricao;
 
     @Column(name = "preco")

@@ -42,7 +42,7 @@ public class ProdutoController {
 
     @PutMapping("{id}")
     public ResponseEntity<Void> atualizar(@PathVariable("id") String id, @RequestBody Produto produto) {
-        if (!produtoRepository.existsById(id)) {feat(m2): return 404/204 on product update
+        if (!produtoRepository.existsById(id)) {
             ResponseEntity.notFound().build();
         }
         produto.setId(id);

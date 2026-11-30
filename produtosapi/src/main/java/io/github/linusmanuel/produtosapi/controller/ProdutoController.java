@@ -41,9 +41,13 @@ public class ProdutoController {
     }
 
     @PutMapping("{id}")
-    public void atualizar(@PathVariable("id") String id, @RequestBody Produto produto) {
+    public ResponseEntity<Void> atualizar(@PathVariable("id") String id, @RequestBody Produto produto) {
+        if (!produtoRepository.existsById(id)) {feat(m2): return 404/204 on product update
+            ResponseEntity.notFound().build();
+        }
         produto.setId(id);
         produtoRepository.save(produto);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping

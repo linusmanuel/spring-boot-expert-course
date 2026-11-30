@@ -22,7 +22,7 @@ public class Produto {
     @Column(name = "descricao")
     private String descricao;
 
-    @Column(name = "preco")
+    @Column(name = "preco", precision = 18, scale = 2)
     private BigDecimal preco;
 
     public String getId() {

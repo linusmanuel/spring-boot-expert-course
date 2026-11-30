@@ -7,6 +7,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "produto")
 public class Produto {
@@ -21,7 +23,7 @@ public class Produto {
     private String descricao;
 
     @Column(name = "preco")
-    private Double preco;
+    private BigDecimal preco;
 
     public String getId() {
         return id;
@@ -47,11 +49,11 @@ public class Produto {
         this.descricao = descricao;
     }
 
-    public Double getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(Double preco) {
+    public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
 

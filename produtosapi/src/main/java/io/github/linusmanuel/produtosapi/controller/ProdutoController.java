@@ -2,6 +2,7 @@ package io.github.linusmanuel.produtosapi.controller;
 
 import io.github.linusmanuel.produtosapi.model.Produto;
 import io.github.linusmanuel.produtosapi.repository.ProdutoRepository;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -29,8 +30,9 @@ public class ProdutoController {
     }
 
     @GetMapping("/{id}")
-    public Produto obterPorId(@PathVariable("id") String id) {
-        return produtoRepository.findById(id).orElse(null);
+    public ResponseEntity<Produto> obterPorId(@PathVariable("id") String id) {
+        return produtoRepository.findById(id).map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("{id}")
